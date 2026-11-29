@@ -1,0 +1,7 @@
+beautifulsoup4
+requests
+PyMuPDF
+Flask
+Levenshtein
+pytesseract
+Pillow
