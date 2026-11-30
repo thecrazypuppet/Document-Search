@@ -71,3 +71,14 @@ class DocumentRepository:
         )
         conn.commit()
         conn.close()
+
+    def requeue_all(self):
+        """Devuelve todos los documentos al estado pendiente. Devuelve cuántos son."""
+        conn = connect()
+        cursor = conn.execute(
+            "UPDATE documents SET status = 'descargado', error = NULL"
+        )
+        conn.commit()
+        total = cursor.rowcount
+        conn.close()
+        return total
