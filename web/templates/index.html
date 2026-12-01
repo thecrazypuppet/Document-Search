@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buscador de Actas | Universidad de Sonora</title>
+  <link rel="icon" href="{{ url_for('static', filename='logo.jpg') }}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --azul: #00488C;
+      --azul-titulo: #003786;
+      --naranja: #FA9F3C;
+      --cian: #00BBF7;
+      --fondo: #FAFAF9;
+    }
+    body {
+      background: #fff;
+      color: #222;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    .contenedor { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+
+    .barra-superior { background: var(--azul); }
+    .barra-superior .contenedor {
+      display: flex; flex-wrap: wrap; align-items: center;
+      gap: 6px 30px; min-height: 47px;
+    }
+    .barra-superior a {
+      color: #fff; text-decoration: none; font-size: .8rem;
+      letter-spacing: .03em; text-transform: uppercase;
+    }
+    .barra-superior a:hover { text-decoration: underline; }
+
+    .encabezado { background: #fff; padding: 22px 0; }
+    .encabezado .contenedor { display: flex; align-items: center; gap: 18px; }
+    .encabezado .logo {
+      width: 104px; height: 104px; border-radius: 50%;
+      object-fit: cover; flex-shrink: 0;
+    }
+    .encabezado h1 { font-size: 2.4rem; font-weight: 500; line-height: 1.05; margin: 0; color: #111; }
+    .encabezado p { font-size: 1.45rem; font-weight: 300; margin: 2px 0 0; color: #333; line-height: 1.15; }
+
+    .barra-naranja {
+      background: var(--naranja);
+      box-shadow: inset 0 7px 6px -6px rgba(110, 60, 10, .6);
+    }
+    .barra-naranja .contenedor {
+      display: flex; flex-wrap: wrap; align-items: center;
+      gap: 4px 48px; min-height: 51px;
+    }
+    .barra-naranja a {
+      color: #fff; text-decoration: none; font-size: .8rem;
+      letter-spacing: .03em; text-transform: uppercase;
+    }
+    .barra-naranja a:hover { text-decoration: underline; }
+
+    .banda {
+      background-color: var(--fondo);
+      background-image: repeating-linear-gradient(135deg, rgba(0, 0, 0, .03) 0 2px, transparent 2px 16px);
+      border-bottom: 1px solid #eee;
+      padding: 28px 0;
+    }
+    .banda h2 {
+      color: var(--azul-titulo); font-weight: 800; font-size: 2rem;
+      letter-spacing: .01em; text-transform: uppercase; margin: 0 0 16px;
+    }
+    .banda h2 span { color: transparent; -webkit-text-stroke: 1.5px var(--naranja); }
+
+    .form-control, .form-select { border-radius: 0; height: 50px; }
+    .btn-unison {
+      background: var(--cian); border: 0; border-radius: 0; color: #fff;
+      height: 50px; padding: 0 28px; font-size: .95rem;
+      letter-spacing: .03em; text-transform: uppercase;
+    }
+    .btn-unison:hover { background: #009fd6; color: #fff; }
+
+    .resultado {
+      background: #fff; border: 1px solid #e4e4e4;
+      border-left: 4px solid var(--naranja);
+      padding: 16px 18px; margin-bottom: 16px;
+    }
+    .resultado h3 { font-size: 1.15rem; font-weight: 700; color: var(--azul-titulo); margin: 0; }
+    .resultado .pagina { color: #6c757d; font-size: .9rem; margin: 2px 0 10px; }
+    .puntaje { background: var(--azul); color: #fff; font-size: .8rem; padding: 3px 10px; white-space: nowrap; }
+    .btn-pdf {
+      display: inline-block; border: 1px solid var(--cian); color: #0086b3;
+      text-decoration: none; font-size: .8rem; text-transform: uppercase; padding: 6px 14px;
+    }
+    .btn-pdf:hover { background: var(--cian); color: #fff; }
+
+    .pie { background: var(--azul); color: #fff; font-size: .85rem; text-align: center; padding: 22px 16px; margin-top: 40px; }
+
+    @media (max-width: 576px) {
+      .encabezado h1 { font-size: 1.7rem; }
+      .encabezado p { font-size: 1.05rem; }
+      .encabezado .logo { width: 72px; height: 72px; }
+      .banda h2 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="barra-superior">
+    <div class="contenedor">
+      <a href="/">Inicio</a>
+      <a href="https://fi-ing.unison.mx/" target="_blank" rel="noopener">Facultad</a>
+      <a href="https://www.unison.mx/" target="_blank" rel="noopener">Unison</a>
+    </div>
+  </div>
+
+  <header class="encabezado">
+    <div class="contenedor">
+      <img class="logo" src="{{ url_for('static', filename='logo.jpg') }}" alt="Logo" onerror="this.style.display='none'">
+      <div>
+        <h1>Buscador de Actas</h1>
+        <p>Facultad Interdisciplinaria de Ingeniería<br>Universidad de Sonora</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="barra-naranja">
+    <div class="contenedor">
+      <a href="/">Buscador</a>
+      <a href="https://fi-ing.unison.mx/actas/" target="_blank" rel="noopener">Actas de la Facultad</a>
+    </div>
+  </nav>
+
+  <section class="banda">
+    <div class="contenedor">
+      <h2>Buscar en las <span>actas</span></h2>
+      <form method="get" action="/" class="row g-2">
+        <div class="col-12 col-md">
+          <input type="search" name="q" value="{{ query }}" class="form-control"
+                 placeholder="Escribe lo que buscas en las actas" autofocus>
+        </div>
+        <div class="col-6 col-md-auto">
+          <select name="limit" class="form-select" aria-label="Cantidad de resultados">
+            {% for option in limit_options %}
+              <option value="{{ option }}" {{ 'selected' if option == limit else '' }}>Mostrar {{ option }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-6 col-md-auto">
+          <button type="submit" class="btn btn-unison w-100">Buscar</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <main class="contenedor pt-4">
+    {% if message %}
+      <div class="alert alert-warning rounded-0">{{ message }}</div>
+    {% endif %}
+
+    {% if results %}
+      <p class="text-muted">
+        Mostrando {{ results|length }} de {{ total }} resultado{{ '' if total == 1 else 's' }}
+        para <strong>{{ query }}</strong>, de mayor a menor similitud.
+        {% if total > results|length %}Elige una cantidad mayor para ver más.{% endif %}
+      </p>
+
+      {% for r in results %}
+        <div class="resultado">
+          <div class="d-flex justify-content-between align-items-start gap-2">
+            <h3>{{ r.nombre }}</h3>
+            <span class="puntaje">{{ (r.score * 100)|round|int }}%</span>
+          </div>
+          <div class="pagina">Página {{ r.pagina }}</div>
+          <p class="mb-3">{{ r.fragmento }}</p>
+          <a class="btn-pdf" href="{{ r.url }}" target="_blank" rel="noopener">Abrir PDF original</a>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </main>
+
+  <footer class="pie">
+    Universidad de Sonora · Facultad Interdisciplinaria de Ingeniería
+  </footer>
+</body>
+</html>
